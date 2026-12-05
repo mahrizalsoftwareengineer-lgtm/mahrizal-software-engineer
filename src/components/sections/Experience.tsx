@@ -1,39 +1,50 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { experience } from "@/content/site";
 
 export function Experience() {
   return (
-    <section id="experience" className="section-space">
+    <section id="experience" className="section-space section-divider">
       <div className="container-page">
-        <p className="eyebrow">Experience</p>
-        <h2 className="display mt-3 max-w-3xl text-3xl text-ink md:text-5xl">
-          Recent roles and ownership scope.
-        </h2>
-        <p className="prose-muted mt-4 max-w-2xl">
-          A short timeline recruiters can map to seniority, stack, and impact.
-        </p>
+        <SectionHeading
+          eyebrow="Experience"
+          title="Recent roles and ownership scope."
+          description="A short timeline recruiters can map to seniority, stack, and impact."
+        />
 
-        <div className="mt-12 space-y-0">
-          {experience.map((item) => (
-            <article
-              key={`${item.company}-${item.period}`}
-              className="grid gap-4 border-t border-line py-8 md:grid-cols-[220px_1fr]"
-            >
-              <div>
-                <p className="font-mono text-sm text-ink-soft">{item.period}</p>
-                <h3 className="mt-2 text-lg font-semibold text-ink">{item.company}</h3>
-                <p className="mt-1 text-sm font-medium text-teal-deep">{item.role}</p>
-              </div>
-              <div>
-                <p className="prose-muted text-base md:text-lg">{item.summary}</p>
-                <ul className="prose-muted mt-4 list-disc space-y-2 pl-5">
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+        <ol className="relative mt-14 space-y-6 md:ml-3 md:border-l md:border-line md:pl-10">
+          {experience.map((item, index) => (
+            <li key={`${item.company}-${item.period}`} className="relative">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[2.85rem] top-8 hidden h-3 w-3 rounded-full border-2 border-bg md:block ${
+                  index === 0 ? "bg-accent shadow-[0_0_14px_var(--accent)]" : "bg-line-strong"
+                }`}
+              />
+              <article className="card grid gap-6 p-6 md:grid-cols-[240px_1fr] md:p-8">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-wider text-accent-fg">
+                    {item.period}
+                  </p>
+                  <h3 className="mt-3 text-xl font-semibold tracking-tight text-fg">
+                    {item.company}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-muted">{item.role}</p>
+                </div>
+                <div>
+                  <p className="text-base leading-relaxed text-fg md:text-lg">{item.summary}</p>
+                  <ul className="mt-5 space-y-2.5">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight} className="prose-muted flex gap-3">
+                        <span aria-hidden="true" className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

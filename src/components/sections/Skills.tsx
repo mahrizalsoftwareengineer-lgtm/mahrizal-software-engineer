@@ -1,20 +1,18 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { skills } from "@/content/site";
 
 export function Skills() {
   return (
-    <section id="skills" className="section-space bg-white/40">
+    <section id="skills" className="section-space section-divider">
       <div className="container-page">
-        <p className="eyebrow">Skills</p>
-        <h2 className="display mt-3 max-w-3xl text-3xl text-ink md:text-5xl">
-          Stack and capabilities ready for real work.
-        </h2>
-        <p className="prose-muted mt-4 max-w-2xl">
-          Kept concise for recruiters: hard skills for technical execution, soft
-          skills for collaboration and delivery.
-        </p>
+        <SectionHeading
+          eyebrow="Skills"
+          title="Stack and capabilities ready for real work."
+          description="Kept concise for recruiters: hard skills for technical execution, soft skills for collaboration and delivery."
+        />
 
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
-          <SkillGroup title="Hard skills" items={skills.hard} />
+        <div className="mt-14 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <SkillGroup title="Hard skills" items={skills.hard} accent />
           <SkillGroup title="Soft skills" items={skills.soft} />
         </div>
       </div>
@@ -25,20 +23,27 @@ export function Skills() {
 function SkillGroup({
   title,
   items,
+  accent = false,
 }: {
   title: string;
   items: readonly string[];
+  accent?: boolean;
 }) {
   return (
-    <div className="border-t border-line pt-6">
-      <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-teal-deep">
-        {title}
-      </h3>
-      <ul className="mt-5 space-y-0">
+    <div className="card p-6 md:p-8">
+      <div className="flex items-center justify-between">
+        <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{title}</h3>
+        <span className="font-mono text-xs text-muted">{String(items.length).padStart(2, "0")}</span>
+      </div>
+      <ul className="mt-6 flex flex-wrap gap-2.5">
         {items.map((item) => (
           <li
             key={item}
-            className="border-b border-line py-3 text-lg font-medium text-ink"
+            className={`rounded-xl border px-4 py-2.5 text-[0.95rem] font-medium transition-colors ${
+              accent
+                ? "border-line bg-surface-strong text-fg hover:border-[var(--accent-line)] hover:text-accent-fg"
+                : "border-line text-fg-soft hover:text-fg"
+            }`}
           >
             {item}
           </li>

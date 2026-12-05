@@ -17,8 +17,8 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: 72,
           background:
-            "linear-gradient(135deg, #0b1c24 0%, #12363a 50%, #0f8f86 100%)",
-          color: "#f4f8f9",
+            "radial-gradient(900px 500px at 100% 0%, rgba(34,211,238,0.22), transparent 60%), radial-gradient(800px 500px at 0% 100%, rgba(52,211,153,0.22), transparent 60%), #07090c",
+          color: "#eef2f6",
           fontFamily: "sans-serif",
         }}
       >
@@ -28,7 +28,7 @@ export default function OpenGraphImage() {
             fontSize: 28,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "#b7e4df",
+            color: "#6ee7b7",
           }}
         >
           Portfolio
@@ -37,11 +37,11 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.05 }}>
             {site.fullName}
           </div>
-          <div style={{ fontSize: 34, color: "#d7e8ea", maxWidth: 900 }}>
+          <div style={{ fontSize: 34, color: "#b4bfcb", maxWidth: 900 }}>
             {site.title}
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 24, color: "#9fc4c7" }}>
+        <div style={{ display: "flex", fontSize: 24, color: "#7d8a99" }}>
           {site.location} · Laravel · MySQL · Redis · Data Analytics
         </div>
       </div>

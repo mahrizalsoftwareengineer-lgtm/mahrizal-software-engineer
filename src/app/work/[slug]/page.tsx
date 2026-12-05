@@ -74,37 +74,30 @@ export default async function CasePage({ params }: Props) {
   };
 
   return (
-    <article className="pb-20 pt-28">
+    <article className="pb-24 pt-28 md:pt-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(caseLd) }}
       />
       <div className="container-page">
-        <div className="flex flex-wrap gap-4">
-          <Link
-            href="/"
-            className="text-sm font-semibold text-teal-deep transition-colors hover:text-ink"
-          >
-            ← Home
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <Link href="/" className="transition-colors hover:text-fg">
+            Home
           </Link>
-          <Link
-            href="/#work"
-            className="text-sm font-semibold text-teal-deep transition-colors hover:text-ink"
-          >
-            ← Back to selected work
+          <span aria-hidden="true">/</span>
+          <Link href="/#work" className="transition-colors hover:text-fg">
+            Selected work
           </Link>
-        </div>
+        </nav>
 
-        <header className="mt-8 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
-              {item.year}
-            </span>
-            <span className="tag">{item.status}</span>
+        <header className="mt-10 max-w-4xl">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-mono text-sm text-muted">{item.year}</span>
+            <span className="tag tag-accent">{item.status}</span>
           </div>
-          <h1 className="display mt-4 text-4xl text-ink md:text-6xl">{item.title}</h1>
-          <p className="prose-muted mt-5 text-lg md:text-xl">{item.subtitle}</p>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <h1 className="display mt-5 text-4xl text-fg md:text-6xl">{item.title}</h1>
+          <p className="prose-muted mt-6 max-w-3xl text-lg md:text-xl">{item.subtitle}</p>
+          <div className="mt-7 flex flex-wrap gap-2">
             {item.tags.map((tag) => (
               <span key={tag} className="tag">
                 {tag}
@@ -114,70 +107,45 @@ export default async function CasePage({ params }: Props) {
         </header>
 
         {item.image ? (
-          <figure className="mt-10 overflow-hidden border border-line bg-ink">
+          <figure className="card mt-12 overflow-hidden p-2">
             <Image
               src={item.image}
               alt={item.imageAlt || item.title}
               width={1600}
               height={900}
-              className="h-auto w-full"
+              className="h-auto w-full rounded-xl"
               priority
             />
             {item.imageAlt ? (
-              <figcaption className="border-t border-white/10 px-4 py-3 text-sm text-[#c5d7da]">
+              <figcaption className="px-3 pb-2 pt-3 text-sm text-muted">
                 {item.imageAlt}
               </figcaption>
             ) : null}
           </figure>
         ) : null}
 
-        <div className="mt-14 grid gap-12 md:grid-cols-[1fr_280px]">
-          <div className="space-y-10">
+        <div className="mt-16 grid gap-12 border-t border-line pt-14 lg:grid-cols-[1fr_300px]">
+          <div className="space-y-14">
             <Section title="Context" body={item.context} />
             <Section title="Problem" body={item.problem} />
             <Section title="My role" body={item.role} />
-
-            <section>
-              <h2 className="text-xl font-semibold text-ink">What I did</h2>
-              <ul className="prose-muted mt-4 list-disc space-y-2 pl-5">
-                {item.actions.map((action) => (
-                  <li key={action}>{action}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-ink">Trade-offs</h2>
-              <ul className="prose-muted mt-4 list-disc space-y-2 pl-5">
-                {item.tradeoffs.map((tradeoff) => (
-                  <li key={tradeoff}>{tradeoff}</li>
-                ))}
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-ink">Impact / results</h2>
-              <ul className="prose-muted mt-4 list-disc space-y-2 pl-5">
-                {item.results.map((result) => (
-                  <li key={result}>{result}</li>
-                ))}
-              </ul>
-            </section>
-
+            <ListSection title="What I did" items={item.actions} numbered />
+            <ListSection title="Trade-offs" items={item.tradeoffs} />
+            <ListSection title="Impact / results" items={item.results} />
           </div>
 
-          <aside className="h-fit border border-line bg-paper/80 p-5 md:sticky md:top-24">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-ink-soft">
+          <aside className="card h-fit p-6 lg:sticky lg:top-28">
+            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
               Stack & evidence
             </h2>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {item.stack.map((tech) => (
                 <span key={tech} className="tag">
                   {tech}
                 </span>
               ))}
             </div>
-            <div className="mt-6 space-y-3 text-sm">
+            <div className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
               {item.links.live ? (
                 <EvidenceLink href={item.links.live} label="Live site" />
               ) : null}
@@ -188,14 +156,26 @@ export default async function CasePage({ params }: Props) {
                 <EvidenceLink href={item.links.github} label="GitHub" />
               ) : null}
               {item.image ? (
-                <p className="text-ink-soft">Screenshot available on this page.</p>
+                <p className="text-muted">Screenshot available on this page.</p>
               ) : (
-                <p className="text-ink-soft">
+                <p className="text-muted">
                   Internal system — screenshots available on request (sensitive data).
                 </p>
               )}
             </div>
+            <Link href="/#contact" className="btn btn-primary btn-sm mt-6 w-full">
+              Discuss this case
+            </Link>
           </aside>
+        </div>
+
+        <div className="mt-20 border-t border-line pt-8">
+          <Link
+            href="/#work"
+            className="text-sm font-semibold text-accent-fg transition-colors hover:text-fg"
+          >
+            ← Back to selected work
+          </Link>
         </div>
       </div>
     </article>
@@ -204,9 +184,43 @@ export default async function CasePage({ params }: Props) {
 
 function Section({ title, body }: { title: string; body: string }) {
   return (
-    <section>
-      <h2 className="text-xl font-semibold text-ink">{title}</h2>
-      <p className="prose-muted mt-3 text-base md:text-lg">{body}</p>
+    <section className="grid gap-3 md:grid-cols-[180px_1fr] md:gap-8">
+      <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-accent-fg md:pt-1.5">
+        {title}
+      </h2>
+      <p className="text-base leading-relaxed text-fg-soft md:text-lg">{body}</p>
+    </section>
+  );
+}
+
+function ListSection({
+  title,
+  items,
+  numbered = false,
+}: {
+  title: string;
+  items: string[];
+  numbered?: boolean;
+}) {
+  return (
+    <section className="grid gap-3 md:grid-cols-[180px_1fr] md:gap-8">
+      <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-accent-fg md:pt-1.5">
+        {title}
+      </h2>
+      <ul className="space-y-3">
+        {items.map((entry, index) => (
+          <li key={entry} className="flex gap-4 text-base leading-relaxed text-fg-soft md:text-lg">
+            {numbered ? (
+              <span className="mt-[0.2em] font-mono text-sm text-muted">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            ) : (
+              <span aria-hidden="true" className="mt-[0.75em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+            )}
+            <span>{entry}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -214,7 +228,7 @@ function Section({ title, body }: { title: string; body: string }) {
 function EvidenceLink({ href, label }: { href: string; label: string }) {
   if (!isSafeHttpUrl(href) || href.includes("YOUR_")) {
     return (
-      <span className="block font-semibold text-ink-soft">
+      <span className="block font-semibold text-muted">
         {label} (unavailable)
       </span>
     );
@@ -225,7 +239,7 @@ function EvidenceLink({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="block font-semibold text-teal-deep hover:text-ink"
+      className="block font-semibold text-accent-fg hover:text-fg"
     >
       {label} ↗
     </a>
