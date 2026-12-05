@@ -5,7 +5,7 @@ export function PrintCvButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="btn btn-primary text-sm"
+      className="btn btn-primary btn-sm"
     >
       Print / Save PDF
     </button>

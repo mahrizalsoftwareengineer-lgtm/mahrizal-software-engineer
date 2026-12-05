@@ -1,17 +1,21 @@
+import { SectionHeading } from "@/components/SectionHeading";
 import { strengths } from "@/content/site";
 
 export function Strengths() {
   return (
-    <section className="section-space">
+    <section className="section-space section-divider">
       <div className="container-page">
-        <p className="eyebrow">How I create impact</p>
-        <h2 className="display mt-3 max-w-3xl text-3xl text-ink md:text-5xl">
-          Impact comes from the right decisions, not from a list of tools.
-        </h2>
-        <div className="mt-12 grid gap-8 md:grid-cols-2">
+        <SectionHeading
+          eyebrow="How I create impact"
+          title="Impact comes from the right decisions, not from a list of tools."
+        />
+        <div className="mt-14 grid overflow-hidden rounded-[1.25rem] border border-line md:grid-cols-2">
           {strengths.map((item) => (
-            <article key={item.title} className="rounded-2xl border border-line bg-paper/70 p-6">
-              <h3 className="text-xl font-semibold text-ink">{item.title}</h3>
+            <article
+              key={item.title}
+              className="border-line bg-surface p-7 transition-colors hover:bg-surface-strong md:p-9 [&:not(:last-child)]:border-b md:[&:nth-child(odd)]:border-r md:[&:nth-last-child(-n+2)]:border-b-0"
+            >
+              <h3 className="text-xl font-semibold tracking-tight text-fg">{item.title}</h3>
               <p className="prose-muted mt-3">{item.body}</p>
             </article>
           ))}

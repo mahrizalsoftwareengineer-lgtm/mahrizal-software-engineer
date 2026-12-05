@@ -1,68 +1,78 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SectionHeading } from "@/components/SectionHeading";
 import { getPublicCases } from "@/content/cases";
 
 export function Work() {
   const cases = getPublicCases();
 
   return (
-    <section id="work" className="section-space bg-white/40">
+    <section id="work" className="section-space section-divider">
       <div className="container-page">
-        <p className="eyebrow">Selected work</p>
-        <div className="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <h2 className="display max-w-3xl text-3xl text-ink md:text-5xl">
-            Case studies that show role, decisions, and impact.
-          </h2>
-          <p className="prose-muted max-w-sm text-sm md:text-right">
-            Focused on live systems and delivery ownership — with evidence recruiters can scan quickly.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Selected work"
+          title="Case studies that show role, decisions, and impact."
+          aside={
+            <p className="prose-muted max-w-xs text-sm md:text-right">
+              Focused on live systems and delivery ownership — with evidence recruiters can scan quickly.
+            </p>
+          }
+        />
 
-        <div className="mt-12">
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
           {cases.map((item, index) => (
             <Link
               key={item.slug}
               href={`/work/${item.slug}`}
-              className="case-row group grid-cols-1 md:grid-cols-[88px_1fr_200px_auto] md:items-center"
+              className="card card-hover card-glow group flex flex-col p-6 md:p-8"
             >
-              <span className="font-mono text-sm text-ink-soft">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
-                    {item.year}
-                  </span>
-                  <span className="tag">{item.status}</span>
+              {item.image ? (
+                <div className="relative -mx-2 -mt-2 mb-6 aspect-[16/9] overflow-hidden rounded-xl border border-line md:-mx-4 md:-mt-4">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt || item.title}
+                    fill
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, 560px"
+                  />
                 </div>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink transition-colors group-hover:text-teal-deep md:text-3xl">
-                  {item.title}
-                </h3>
-                <p className="prose-muted mt-2 max-w-2xl">{item.subtitle}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
+              ) : null}
+
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-mono text-sm text-muted">
+                  {String(index + 1).padStart(2, "0")} / {item.year}
+                </span>
+                <span className="tag tag-accent">
+                  {item.status === "Live" ? (
+                    <span className="status-dot mr-1.5 !h-1.5 !w-1.5" aria-hidden="true" />
+                  ) : null}
+                  {item.status}
+                </span>
+              </div>
+
+              <h3 className="mt-8 text-2xl font-semibold tracking-tight text-fg md:text-[1.7rem] md:leading-tight">
+                {item.title}
+              </h3>
+              <p className="prose-muted mt-3">{item.subtitle}</p>
+
+              <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-8">
+                <div className="flex flex-wrap gap-2">
                   {item.tags.map((tag) => (
                     <span key={tag} className="tag">
                       {tag}
                     </span>
                   ))}
                 </div>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-fg">
+                  Read case
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </span>
               </div>
-              {item.image ? (
-                <div className="relative hidden h-28 overflow-hidden border border-line md:block">
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt || item.title}
-                    fill
-                    className="object-cover object-top"
-                    sizes="200px"
-                  />
-                </div>
-              ) : (
-                <span className="hidden md:block" />
-              )}
-              <span className="text-sm font-semibold text-teal-deep">
-                Read case →
-              </span>
             </Link>
           ))}
         </div>
