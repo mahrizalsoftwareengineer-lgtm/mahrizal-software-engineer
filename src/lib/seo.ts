@@ -17,7 +17,6 @@ export const seo = {
     "Next.js Developer",
     "System Analyst Indonesia",
     "Software Engineer Portfolio",
-    "SIA Militan",
     "MUC Net Timesheet",
   ],
 } as const;

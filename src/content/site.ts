@@ -163,11 +163,6 @@ export const resume = {
       detail:
         "Productivity dashboard from MySQL timesheet data for assignment monitoring and compliance visibility.",
     },
-    {
-      title: "SIA Militan",
-      detail:
-        "Membership information system for ~2,000 active users with Redis, queues, and security hardening.",
-    },
   ],
 } as const;
 

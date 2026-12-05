@@ -32,51 +32,6 @@ export type CaseStudy = {
 
 export const cases: CaseStudy[] = [
   {
-    slug: "sia-militan",
-    title: "SIA Militan: membership information system for 2,000 active users",
-    subtitle:
-      "Production Laravel platform with Redis, message queues, and security hardening — built end-to-end.",
-    tags: ["Engineering", "System Analysis", "AI Developer"],
-    year: "2023–2025",
-    status: "Live",
-    featured: true,
-    context:
-      "A community needed a membership information system (SIA) that could centralize daily operations — member data, activities, and internal services — for about 2,000 active users.",
-    problem:
-      "Without a reliable system, member data easily drifts out of sync, access becomes fragile, and performance drops as traffic or background work increases. The system needed a secure foundation that could handle real production load.",
-    role: "Full-stack owner using AI-assisted development — architecture, implementation, security, and delivery.",
-    actions: [
-      "Built SIA Militan end-to-end with Laravel as the core for community membership management.",
-      "Used AI-assisted development to accelerate implementation, while keeping architecture decisions and quality gates under personal ownership.",
-      "Applied strong security practices for authentication, authorization, and protection of sensitive member data.",
-      "Designed the system for performance with caching, message queues, and Redis for asynchronous workloads.",
-      "Kept daily operations stable for thousands of active users.",
-    ],
-    tradeoffs: [
-      "Moved heavy work into message queues so user requests stayed responsive.",
-      "Used cache/Redis to reduce database load on frequently accessed data, accepting careful invalidation as the trade-off.",
-      "Used AI to accelerate coding — not to replace review, security, or design decisions.",
-    ],
-    results: [
-      "~2,000 active users rely on the system for daily community operations.",
-      "Background workloads no longer block interactive user requests.",
-      "Production ownership proof: security, system design, and ongoing maintenance in one delivery.",
-    ],
-    stack: [
-      "PHP",
-      "Laravel",
-      "MySQL",
-      "Redis",
-      "Cache",
-      "Message Queue",
-      "AI-assisted development",
-      "Security hardening",
-    ],
-    image: "/cases/sia-militan.png",
-    imageAlt: "SIA Militan login page — Member and Admin role selection",
-    links: {},
-  },
-  {
     slug: "muc-net-timesheet",
     title: "MUC Net Timesheet: productivity dashboard for assignments",
     subtitle:
