@@ -159,6 +159,11 @@ export const resume = {
     "AI Developer and Software Engineer based in Bogor, Indonesia. Currently supervising 4 software engineering teams while staying hands-on with Laravel, MySQL, Redis, and analytics dashboards for operational monitoring and decision-making. Comfortable owning systems and delivery end-to-end — from requirements to production.",
   selectedWork: [
     {
+      title: "Al Quthubi II (alquthubiii.com)",
+      detail:
+        "Live website for a Qur'an boarding school in Tegal — programs, admissions flow, WhatsApp registration, and local SEO (Next.js, Supabase, Vercel).",
+    },
+    {
       title: "MUC Net Timesheet",
       detail:
         "Productivity dashboard from MySQL timesheet data for assignment monitoring and compliance visibility.",

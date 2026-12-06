@@ -32,6 +32,53 @@ export type CaseStudy = {
 
 export const cases: CaseStudy[] = [
   {
+    slug: "al-quthubi-ii",
+    title: "Al Quthubi II: website and enrollment funnel for a Qur'an boarding school",
+    subtitle:
+      "Public website for Pondok Pesantren Al Quthubi II in Tegal — programs, daily schedule, admissions, and a WhatsApp-first registration path.",
+    tags: ["Engineering"],
+    year: "2026",
+    status: "Live",
+    featured: true,
+    image: "/images/work-alquthubi-ii.jpg",
+    imageAlt:
+      "Homepage of alquthubiii.com — hero for Pondok Pesantren Al Quthubi II with Tahfidz, Binnadzar, and Kitab Kuning programs and a registration call to action.",
+    context:
+      "Pondok Pesantren Al Quthubi II is a Qur'an boarding school (pondok tahfidz) in Talang, Tegal, offering Tahfidz, Binnadzar, and Kitab Kuning programs alongside formal SMP and SMA schooling. Parents looking for a pesantren mostly search on Google and then ask questions over WhatsApp.",
+    problem:
+      "The school had no single place where parents could understand the programs, daily routine, requirements, and fees before contacting the admin. Information was scattered across chats and social media, so every new family started from the same repeated questions.",
+    role: "Full-stack web developer — design, build, SEO, and deployment of the public website.",
+    actions: [
+      "Structured the site around what parents ask first: profile and teachers' sanad, programs, daily and weekly schedule, achievements, and extracurriculars.",
+      "Built a clear admissions (PPDB) section with requirements, a four-step registration flow, and a transparent fee breakdown for male and female students.",
+      "Made WhatsApp the primary conversion path: a persistent chat button and 'Daftar Sekarang' calls to action that lead straight to the admin.",
+      "Added a gallery and video section loaded from a managed data source so the school can update content without code changes.",
+      "Set up local SEO for searches like 'Pondok Tahfidz Tegal': metadata, Open Graph images, structured data (Organization/WebSite), sitemap, and robots rules.",
+      "Hardened the deployment with security headers (CSP, HSTS, frame and referrer policies) and added analytics to see which pages bring in registrations.",
+    ],
+    tradeoffs: [
+      "Chose WhatsApp over an online registration form, because that is how parents and the admin already communicate — fewer drop-offs, no new workflow for the school.",
+      "Kept the site to one long, scannable landing page instead of many thin pages, so parents on mobile get the full picture in one scroll.",
+    ],
+    results: [
+      "Live at alquthubiii.com as the school's main online presence for the 2026/2027 intake.",
+      "Parents can see programs, schedule, requirements, and costs before the first chat, so admin conversations start further along.",
+      "Search-ready foundation for local queries around pesantren tahfidz in Tegal.",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Supabase",
+      "Vercel",
+      "SEO & structured data",
+      "Google Analytics",
+    ],
+    links: {
+      live: "https://alquthubiii.com/",
+    },
+  },
+  {
     slug: "muc-net-timesheet",
     title: "MUC Net Timesheet: productivity dashboard for assignments",
     subtitle:
