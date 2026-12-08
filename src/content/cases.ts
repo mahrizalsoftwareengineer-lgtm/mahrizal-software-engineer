@@ -79,6 +79,57 @@ export const cases: CaseStudy[] = [
     },
   },
   {
+    slug: "thoriqul-irsyad",
+    title: "Thoriqul Irsyad: website and admin panel for a pesantren in Wonosobo",
+    subtitle:
+      "Public website for Pondok Pesantren Thoriqul Irsyad — Qur'an and kitab kuning programs, admissions, contact, and a small admin panel the school runs itself.",
+    tags: ["Engineering"],
+    year: "2026",
+    status: "Live",
+    featured: true,
+    image: "/images/work-thoriqul-irsyad.jpg",
+    imageAlt:
+      "Homepage of ppthoriqulirsyad.com — green hero for Pondok Al Quran Wonosobo Thoriqul Irsyad with photos of students and a registration call to action.",
+    context:
+      "Pondok Pesantren Thoriqul Irsyad is a boarding school in Jogoyitnan, Wonosobo, known for Qur'an memorization and kitab kuning study. Families find pesantren through Google searches like 'pondok Al Quran Wonosobo' and then reach out over WhatsApp.",
+    problem:
+      "The school needed an official online presence that explained its programs, teacher background, fees, and registration steps, and that staff could keep up to date themselves without asking a developer for every new photo or announcement.",
+    role: "Full-stack web developer — design, build, admin panel, SEO, and deployment.",
+    actions: [
+      "Built a multi-page site around what families look for: profile of the pesantren and its caretaker, curriculum and programs, daily to yearly activities, fees, registration, and contact.",
+      "Built a protected admin panel where staff manage site content, the photo gallery, YouTube videos, and incoming contact messages.",
+      "Secured the admin side with hashed credentials, JWT sessions checked in middleware, and login rate limiting with Upstash Redis.",
+      "Added a public contact form that validates input with Zod and delivers messages by email through Resend.",
+      "Stored gallery images and editable content in Supabase, keeping the public pages fast while content stays editable.",
+      "Set up local SEO for Wonosobo searches: dedicated landing pages, metadata, Open Graph, structured data (EducationalOrganization), sitemap, robots, and Search Console verification.",
+      "Added security headers (CSP, HSTS, frame and referrer policies) and Vercel Analytics.",
+    ],
+    tradeoffs: [
+      "Built a small purpose-made admin panel instead of adopting a full CMS, so staff only see the few things they actually update.",
+      "Kept WhatsApp as the main call to action, since that is how parents and the school already talk.",
+    ],
+    results: [
+      "Live at ppthoriqulirsyad.com as the school's official website.",
+      "Staff update the gallery, videos, and content on their own, and read contact messages in one place.",
+      "Search-ready foundation for local queries around pondok Al Quran and kitab kuning in Wonosobo.",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Upstash Redis",
+      "Resend",
+      "Vercel",
+      "SEO & structured data",
+    ],
+    links: {
+      live: "https://ppthoriqulirsyad.com/",
+      github: "https://github.com/mahrizalsoftwareengineer-lgtm/thoriqulirsyad",
+    },
+  },
+  {
     slug: "muc-net-timesheet",
     title: "MUC Net Timesheet: productivity dashboard for assignments",
     subtitle:

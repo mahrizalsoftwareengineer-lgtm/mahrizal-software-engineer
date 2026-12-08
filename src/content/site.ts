@@ -93,18 +93,6 @@ export const experience = [
       "Keep standards for code quality, release readiness, and measurable workload visibility",
     ],
   },
-  {
-    company: "SIA Militan",
-    role: "Full-stack Owner · AI-assisted Development",
-    period: "2023 – 2025",
-    summary:
-      "Designed and shipped a production membership information system used daily by about 2,000 active users.",
-    highlights: [
-      "End-to-end ownership: architecture, security, delivery, maintenance",
-      "Redis, caching, and message queues for production workloads",
-      "AI-assisted development with personal ownership of quality gates",
-    ],
-  },
 ] as const;
 
 export const strengths = [
@@ -162,6 +150,11 @@ export const resume = {
       title: "Al Quthubi II (alquthubiii.com)",
       detail:
         "Live website for a Qur'an boarding school in Tegal — programs, admissions flow, WhatsApp registration, and local SEO (Next.js, Supabase, Vercel).",
+    },
+    {
+      title: "Thoriqul Irsyad (ppthoriqulirsyad.com)",
+      detail:
+        "Live website and admin panel for a pesantren in Wonosobo — programs, registration, contact form, self-managed gallery, and local SEO (Next.js, Supabase, Vercel).",
     },
     {
       title: "MUC Net Timesheet",
