@@ -164,6 +164,11 @@ export const resume = {
         "Live website for a Qur'an boarding school in Tegal — programs, admissions flow, WhatsApp registration, and local SEO (Next.js, Supabase, Vercel).",
     },
     {
+      title: "Thoriqul Irsyad (ppthoriqulirsyad.com)",
+      detail:
+        "Live website and admin panel for a pesantren in Wonosobo — programs, registration, contact form, self-managed gallery, and local SEO (Next.js, Supabase, Vercel).",
+    },
+    {
       title: "MUC Net Timesheet",
       detail:
         "Productivity dashboard from MySQL timesheet data for assignment monitoring and compliance visibility.",
